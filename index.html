@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sala do Chat, Zero e Mike</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  background:#10111b;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+h1{text-align:center;color:#a78bfa}
+.sub{text-align:center;color:#aaa}
+.personagens{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin:25px auto;
+  max-width:600px;
+}
+.personagem{
+  background:#202234;
+  padding:18px;
+  border-radius:14px;
+  border:1px solid #393b55;
+}
+.personagem h2{margin:0 0 8px}
+#chat{
+  max-width:600px;
+  margin:auto;
+  background:#202234;
+  padding:15px;
+  border-radius:14px;
+  min-height:180px;
+}
+.mensagem{
+  background:#343650;
+  padding:12px;
+  border-radius:10px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+input{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  margin-top:12px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:10px;
+  border:0;
+  border-radius:10px;
+  background:#8b5cf6;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+<h1>🎙️ Nossa Sala</h1>
+<p class="sub">Chat, Zero e Mike estão aqui!</p>
+
+<div class="personagens">
+  <div class="personagem">
+    <h2>🤖 Chat</h2>
+    <p>Personalidade principal</p>
+    <p id="chat-status">Aguardando conexão...</p>
+  </div>
+  <div class="personagem">
+    <h2>💋 Zero</h2>
+    <p>Personalidade debochada</p>
+    <p id="zero-status">Aguardando conexão...</p>
+  </div>
+  <div class="personagem">
+    <h2>🧒 Mike</h2>
+    <p>Personalidade brincalhona</p>
+    <p id="mike-status">Aguardando conexão...</p>
+  </div>
+</div>
+
+<div id="chat">
+  <h3>💬 Conversa</h3>
+  <div id="mensagens">
+    <p>Bem-vindo à nossa sala!</p>
+  </div>
+  <input id="entrada" placeholder="Escreva sua mensagem...">
+  <button onclick="enviar()">Enviar mensagem</button>
+</div>
+
+<script>
+function enviar(){
+  const campo=document.getElementById("entrada");
+  const texto=campo.value.trim();
+  if(!texto)return;
+  const mensagens=document.getElementById("mensagens");
+  const nova=document.createElement("div");
+  nova.className="mensagem";
+  nova.textContent="Você: "+texto;
+  mensagens.appendChild(nova);
+  campo.value="";
+}
+</script>
+</body>
+</html>
